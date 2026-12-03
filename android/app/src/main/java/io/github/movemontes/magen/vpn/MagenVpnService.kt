@@ -66,6 +66,16 @@ class MagenVpnService : VpnService() {
             ctx.startService(i)
         }
 
+        /**
+         * Ligar sem o app aberto (depois de reiniciar ou de atualizar). Do Android 8 em diante,
+         * um app em segundo plano só pode abrir o porteiro como "serviço em primeiro plano"
+         * (o que mostra a notificação fixa). O porteiro chama startForeground logo ao começar.
+         */
+        fun startFromBackground(ctx: Context) {
+            val i = Intent(ctx, MagenVpnService::class.java).setAction(ACTION_START)
+            ctx.startForegroundService(i)
+        }
+
         /** Estado da "VPN sempre ativa" (só o próprio serviço sabe; Android 10 ou mais novo). */
         fun alwaysOn(): Boolean? = instance?.let { if (Build.VERSION.SDK_INT >= 29) it.isAlwaysOn else null }
         fun lockdown(): Boolean? = instance?.let { if (Build.VERSION.SDK_INT >= 29) it.isLockdownEnabled else null }
@@ -101,7 +111,8 @@ class MagenVpnService : VpnService() {
         }
         // Sem ação = o Android ligou sozinho ("VPN sempre ativa" ou depois de reiniciar).
         Magen.prefs.set("protecaoLigada", true)
-        if (tun == null && !starting) startVpn()
+        // Quem pediu com startForegroundService espera a notificação fixa mesmo se já estiver ligado.
+        if (tun == null && !starting) startVpn() else goForeground()
         return START_STICKY
     }
 

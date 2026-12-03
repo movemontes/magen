@@ -83,6 +83,7 @@ O Android pôs `android.com` e `googlezip.net` em `NEVER_LIST_ENTRIES` (são end
 - **Tour:** já existe no Android (o item 1 de "Windows → Mac" continua valendo só para o Mac). Os mesmos 8 passos, com "celular" no lugar de "computador". As seções ficam numa barra preta **embaixo** (passo 4: "ficam aqui embaixo"). No último passo: "o Magen fica na chave da VPN, lá em cima".
 - **Textos em inglês:** `android/app/src/main/assets/en.json` = o `en.json` do Windows + as frases novas do Android. Os versículos vêm de `windows/magen_win/data/versiculos.json` na hora de montar (uma lista só para os dois).
 - **Atualização:** procura `-android.apk` na mesma release do GitHub (`Magen-<versão>-android.apk`).
+- **Religar depois de reiniciar:** no Android, quem religa é um `BootReceiver` (ou a "VPN sempre ativa" do sistema). Ele precisa usar `startForegroundService`, porque o Android 8 a 11 recusa um `startService` vindo de segundo plano. O Mac (launchd) e o Windows (serviço) não têm esse problema.
 - **Bloquear um site que o celular já abriu** pode levar alguns minutos para valer, porque o próprio Android guarda a resposta. No Mac e no Windows é igual; só ficou mais visível no teste.
 
 ---

@@ -14,8 +14,17 @@ class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (!Magen.prefs.bool("protecaoLigada", false)) return
         // Só dá para ligar sozinho se a permissão de VPN continua dada.
-        if (VpnService.prepare(context) != null) return
-        runCatching { MagenVpnService.start(context) }
+        if (VpnService.prepare(context) != null) {
+            Magen.log("Celular ligado (${intent.action}), mas a permissão de VPN foi tirada: o Magen não religa sozinho.")
+            return
+        }
+        try {
+            MagenVpnService.startFromBackground(context)
+            Magen.log("Celular ligado (${intent.action}): religando a proteção.")
+        } catch (e: Exception) {
+            // Algumas marcas bloqueiam apps que tentam abrir sozinhos. A "VPN sempre ativa" resolve.
+            Magen.log("Celular ligado (${intent.action}), mas o Android não deixou religar: $e")
+        }
     }
 }
 

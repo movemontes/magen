@@ -97,6 +97,7 @@ Num celular de mentira (Pixel 6, Android 15, `google_apis x86_64`), com o `.apk`
 - **DNS privado fixo (`dns.google`):** nada passa (a internet inteira para, porque o Magen recusa o servidor do Google) e o aviso vermelho aparece. No modo **automático**, o filtro funciona normal.
 - **"Bloquear conexões sem VPN":** confirmado que corta a internet ("Permission denied" ao conectar). Desligando, volta.
 - **"VPN sempre ativa":** a aba Proteção mostra "✅ Ligada". Depois de **reiniciar** o celular, o Magen liga sozinho e bloqueia.
+- **Reiniciar sem "VPN sempre ativa"** (3 dez. 2026, depois do defeito achado no tablet): o Magen religa sozinho uns segundos depois de o Android terminar de ligar, com a notificação fixa, e bloqueia. Também religa depois de atualizar o app. No registro aparece "Celular ligado (…): religando a proteção.".
 - **Versículo:** a tela vermelha cobre o Chrome, faz "Respire… 4, 3…", o botão **voltar não fecha** antes da contagem, e o nome do site não aparece. O intervalo mínimo entre telas funciona.
 - **Sites:** "Testar" diz bloqueado ou liberado. "Liberar" recusa nome adulto, recusa a frase errada ("A frase não confere. Nada foi liberado.") e, com a frase certa, deixa o site esperando 1 hora ("⏳ … às 19:59"). "Bloquear" vale na hora para nomes novos. O × desfaz.
 - **Memória do Android:** um site que o celular já tinha aberto continua abrindo por alguns minutos depois de "Bloquear", porque o próprio Android guarda a resposta. Isso também acontece no Mac e no Windows. Depois de reiniciar, ficou bloqueado.
@@ -114,7 +115,8 @@ Num celular de mentira (Pixel 6, Android 15, `google_apis x86_64`), com o `.apk`
 - [ ] Sites adultos não abrem no Chrome, no Samsung Internet (se tiver) e no Firefox. O resto abre normal: WhatsApp, Instagram, YouTube, banco.
 - [ ] A tela vermelha do versículo aparece por cima do navegador, com "Respire… 5", e o botão "voltar" não fecha antes da contagem. Antes, dê a permissão "Aparecer sobre outros apps" pelo aviso do app.
 - [ ] Wi-Fi e 4G/5G, e a troca entre os dois: a internet continua.
-- [ ] Reiniciar o celular: o Magen liga sozinho. Com "VPN sempre ativa", o Android liga. Sem ela, quem liga é o próprio Magen ao iniciar o celular.
+- [ ] Reiniciar o celular, desbloquear a tela e esperar uns 30 segundos: o Magen liga sozinho. Com "VPN sempre ativa", o Android liga. Sem ela, quem liga é o próprio Magen.
+  - No primeiro teste num tablet (versão 1.3 de teste), o Magen **não** religava sem "VPN sempre ativa". O Magen pedia para religar de um jeito que o Android 8 a 11 recusa. Corrigido depois (`startForegroundService` no `BootReceiver`). Se ainda falhar num aparelho, provavelmente é a marca bloqueando apps que abrem sozinhos (Xiaomi "Início automático", Samsung "apps em suspensão"). A "VPN sempre ativa" resolve, porque quem liga é o próprio Android. Com o cabo, `adb logcat -s Magen` mostra o motivo.
 - [ ] "VPN sempre ativa" ligada: a aba Proteção mostra "✅ Ligada".
 - [ ] **Não** ligar "Bloquear conexões sem VPN". Se alguém ligar, confira se a internet para (é o esperado) e anote o modelo.
 - [ ] DNS privado no modo fixo (por exemplo `dns.google`): o aviso vermelho aparece.

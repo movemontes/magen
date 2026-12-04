@@ -18,6 +18,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -59,6 +60,7 @@ class MainActivity : ComponentActivity() {
     var versePreview by mutableStateOf<Verse?>(null)
     var tick by mutableIntStateOf(0) // muda quando o porteiro avisa algo
     val spots = SpotMap()
+    val scroll = ScrollState(0)
 
     private val handler = Handler(Looper.getMainLooper())
     private val listener: () -> Unit = { tick++ }
@@ -81,12 +83,25 @@ class MainActivity : ComponentActivity() {
         T.load(this)
         setContent {
             @Suppress("UNUSED_EXPRESSION") tick // lê o tick para redesenhar
+            // Durante o guia, o "voltar" não faz nada: o guia não se pula.
             BackHandler(enabled = tourStep != null || tab != "inicio") {
-                if (tourStep != null) endTour() else tab = "inicio"
+                if (tourStep == null) tab = "inicio"
             }
             MagenScreen(this)
         }
         if (savedInstanceState == null) firstRun()
+        else {
+            // A tela girou (ou o Android recriou o app): continua de onde estava, guia incluído.
+            tab = savedInstanceState.getString("aba") ?: "inicio"
+            tourStep = savedInstanceState.getInt("passoDoGuia", -1).takeIf { it >= 0 }
+                ?: if (tourPending() && popup == null) 0.also { tab = TOUR[0].tab } else null
+        }
+    }
+
+    override fun onSaveInstanceState(out: Bundle) {
+        super.onSaveInstanceState(out)
+        out.putString("aba", tab)
+        tourStep?.let { out.putInt("passoDoGuia", it) }
     }
 
     override fun onResume() {
@@ -303,15 +318,14 @@ class MainActivity : ComponentActivity() {
         tick++
     }
 
-    /** Na primeira vez: o recado de doação e, depois dele, o tour (como no Treco). */
+    /** Na primeira vez: o guia (que não se pula) e, depois dele, o recado de doação. */
     private fun firstRun() {
-        if (!Magen.prefs.bool("doacaoVista", false)) popup = Popup.Donation
-        else if (tourPending()) startTour()
+        if (tourPending()) startTour()
+        else if (!Magen.prefs.bool("doacaoVista", false)) popup = Popup.Donation
     }
 
-    fun popupClosed(was: Popup?) {
-        if (was is Popup.Donation && tourPending() && tourStep == null) startTour()
-    }
+    @Suppress("UNUSED_PARAMETER")
+    fun popupClosed(was: Popup?) {}
 
     fun startTour() {
         tab = TOUR[0].tab
@@ -325,9 +339,13 @@ class MainActivity : ComponentActivity() {
         tab = TOUR[s + 1].tab
     }
 
-    fun endTour() {
-        if (tourStep != null) Magen.prefs.set("tourVisto", TOUR_VERSION)
+    /** Só no último passo ("Entendi"): não há outro jeito de sair do guia. */
+    private fun endTour() {
+        if (tourStep == null) return
+        Magen.prefs.set("tourVisto", TOUR_VERSION)
         tourStep = null
+        tab = "inicio"
+        if (!Magen.prefs.bool("doacaoVista", false)) popup = Popup.Donation
     }
 
     // ------------------------------------------------------------ atualização do app

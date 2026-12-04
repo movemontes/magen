@@ -49,7 +49,8 @@ Um app comum de Android não pode abrir a porta 53 nem trocar o DNS do sistema. 
   - Desligar "Dificultar a desinstalação" e remover: pedem a frase "quero remover a proteção".
   - O × das listas da pessoa desfaz na hora.
 - **Remover** (aba Proteção): pede a frase, desliga a VPN, tira o "administrador" e abre a desinstalação do Android. Os dados do app somem junto com ele (o Android não tem Lixeira para a pasta particular de um app).
-- **Barra das seções embaixo**, preta, no lugar do trilho da esquerda. O passo 4 do tour diz "ficam aqui embaixo".
+- **Barra das seções embaixo**, preta, no lugar do trilho da esquerda. O passo 5 do guia diz "Toque aqui para trocar de seção".
+- **Guia da primeira vez sem pular** (`ui/Tour.kt`, `TOUR_VERSION = 2`): 11 passos curtos, cobrindo o botão de ligar, as listas, as seções, Sites, Versículos, as duas opções da Proteção, a "VPN sempre ativa" e o Sobre. Não tem "Pular", o "voltar" não fecha, e tocar fora do balão não faz nada. Só sai pelo "Entendi" do último passo. Se a tela girar, continua no mesmo passo. Quando o pedaço explicado fica mais abaixo, a página rola até ele. O pop-up de doação vem **depois** do guia, não antes. Rever: botão "Ver o guia" na aba Sobre.
 - **Versículo sem a permissão de aparecer por cima:** chega como notificação, com o título e o texto. O "Ver como fica" mostra dentro do próprio app.
 - **"Testar"** pergunta ao filtro do próprio app (que é o mesmo do porteiro), sem passar pela rede.
 
@@ -91,6 +92,7 @@ Num celular de mentira (Pixel 6, Android 15, `google_apis x86_64`), com o `.apk`
 
 - **Testes automáticos** (`.\montar.ps1 -Testes`): 8 de 8 passam. Cobrem a leitura das listas, os resumos de sites, a ordem do filtro (liberado > contra burla > bloqueado), a resposta "não existe" e os pacotes UDP e TCP.
 - **Primeira vez:** o pop-up de doação aparece (em inglês sem Pix, em português com o Pix e o "Copiar chave Pix"). Depois dele, o tour de 8 passos, com cada passo acendendo o pedaço certo e trocando de aba.
+- **Guia sem pular** (3 dez. 2026, depois do teste no tablet, em que a pessoa ficava perdida): com os dados do app apagados, o guia de 11 passos abre sozinho e cada passo acende a parte certa. O "voltar" e o toque fora do balão não fazem nada. Girar a tela no passo 6 mantém o passo 6. No último passo, o texto muda se a proteção já estiver ligada. Depois do "Entendi", aparece o pop-up de doação. Testado em português e em inglês. Na tela deitada de um celular sobra pouca altura, e a borda vermelha passa um pouco por cima dos botões de baixo. No tablet, confira se fica bom.
 - **Ligar:** o Android pede notificações e a VPN. A chave aparece lá em cima. As 3 listas baixaram em **10 segundos** (1.156.909 sites). Depois de atualizar o app, carregam do disco em meio segundo.
 - **Bloqueio:** pornhub.com, www.xvideos.com e xnxx.com dão "unknown host". google.com, wikipedia.org, globo.com e bbc.com abrem. `dns.google` e `use-application-dns.net` (contra burla) também são bloqueados.
 - **Contra burla por endereço:** conexões a 1.1.1.1:443, 8.8.8.8:853 e 9.9.9.9:443 são recusadas em **cerca de 10 ms**. Um servidor comum do Google conecta normal.

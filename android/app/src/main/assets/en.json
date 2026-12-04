@@ -186,5 +186,20 @@
  "✅ Magen está protegendo este computador": "✅ Magen is protecting this computer",
  "🚫 %s agora está bloqueado.": "🚫 %s is now blocked.",
  "🚫 %s está BLOQUEADO (ou não existe).": "🚫 %s is BLOCKED (or doesn't exist).",
- "🚫 %s tem nome de site adulto. Ele não pode ser liberado.": "🚫 %s has an adult site name. It can't be unblocked."
+ "🚫 %s tem nome de site adulto. Ele não pode ser liberado.": "🚫 %s has an adult site name. It can't be unblocked.",
+ "O Magen bloqueia sites adultos neste aparelho. Veja em 1 minuto como ele funciona.": "Magen blocks adult sites on this device. See how it works in 1 minute.",
+ "Preto: protegendo. Vermelho: desligado.": "Black: protecting. Red: off.",
+ "Bloqueios de hoje e do total, e quando as listas foram atualizadas. O nome dos sites nunca é guardado.": "Blocks today and in total, and when the lists were updated. Site names are never stored.",
+ "Os botões de baixo": "The buttons below",
+ "“Ligar a proteção” liga o Magen. Ligado, ele vira “Ver versículo”. “Atualizar listas” baixa as listas na hora, mas elas já se atualizam sozinhas todo dia.": "“Turn on protection” turns Magen on. Once on, it becomes “Show verse”. “Update lists” downloads the lists right away, but they already update by themselves every day.",
+ "Toque aqui para trocar de seção: Início, Sites, Versículos, Proteção e Sobre.": "Tap here to switch sections: Home, Sites, Verses, Protection and About.",
+ "Testar: diz se um site está bloqueado. Bloquear: vale na hora. Liberar: só para site que não é adulto. Pede uma frase e só vale 1 hora depois.": "Test: tells you if a site is blocked. Block: works right away. Allow: only for sites that aren't adult. It asks for a sentence and only takes effect 1 hour later.",
+ "Quando um site adulto é bloqueado, a tela fica vermelha com um versículo. Aqui você escolhe quanto tempo ela fica.": "When an adult site is blocked, the screen turns red with a verse. Here you choose how long it stays.",
+ "Deixe as duas ligadas. A primeira impede que o navegador fuja do Magen. A segunda dificulta desinstalar.": "Keep both on. The first stops the browser from going around Magen. The second makes uninstalling harder.",
+ "Ligue nas configurações de VPN: assim o Android liga o Magen sozinho, até depois de reiniciar. Não ligue “Bloquear conexões sem VPN”.": "Turn it on in the VPN settings: Android then starts Magen by itself, even after a restart. Don't turn on “Block connections without VPN”.",
+ "Atualizações, idioma, doação e este guia de novo.": "Updates, language, donations and this guide again.",
+ "Agora é com você": "Your turn",
+ "Toque em “Ligar a proteção” e aceite o pedido de VPN. Fechar o app não desliga o Magen.": "Tap “Turn on protection” and accept the VPN request. Closing the app doesn't turn Magen off.",
+ "Ver o guia": "See the guide",
+ "O Magen já está ligado. Fechar o app não desliga ele: a chave da VPN, lá em cima, mostra que está protegendo.": "Magen is already on. Closing the app doesn't turn it off: the VPN key at the top shows it's protecting."
 }

@@ -75,7 +75,7 @@ fun MagenScreen(a: MainActivity) {
         Column(Modifier.fillMaxSize().imePadding()) {
             Column(Modifier.weight(1f).statusBarsPadding()) {
                 Header(a)
-                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)
+                Column(Modifier.weight(1f).spot(a.spots, "page").verticalScroll(a.scroll).padding(horizontal = 20.dp)
                     .padding(top = 8.dp, bottom = 20.dp)) {
                     when (a.tab) {
                         "inicio" -> PageHome(a)
@@ -115,7 +115,7 @@ private fun Header(a: MainActivity) {
 @Composable
 private fun BottomBar(a: MainActivity) {
     val on = a.serviceOn
-    Column(Modifier.fillMaxWidth().background(T.PAPER)) {
+    Column(Modifier.fillMaxWidth().background(T.PAPER).spot(a.spots, "bar")) {
         Box(Modifier.fillMaxWidth().height(T.LINE).background(T.INK))
         Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             BoxButton("Atualizar listas", a::requestUpdate, Modifier.weight(1f), enabled = on, icon = Icons.Filled.Refresh, size = 12f)
@@ -341,15 +341,15 @@ private fun Choices(a: MainActivity, title: String, key: String, options: List<P
 @Composable
 private fun PageProtection(a: MainActivity) {
     val cfg = a.config()
-    Box(Modifier.spot(a.spots, "antiburla")) {
+    Column(Modifier.spot(a.spots, "opcoes")) {
         CheckRow("Bloquear o “DNS seguro” dos navegadores",
                  "Chrome, Firefox e outros apps têm uma opção que pergunta os endereços por fora do Android. Com isso ligado, eles voltam a passar pelo Magen.",
                  cfg.antiBypass, a::setAntiBypass)
+        Spacer(Modifier.height(16.dp))
+        CheckRow("Dificultar a desinstalação",
+                 "Com isto ativo, o Android não deixa desinstalar o Magen direto: primeiro é preciso desligar aqui, com uma frase.",
+                 a.adminActive(), a::setAdmin)
     }
-    Spacer(Modifier.height(16.dp))
-    CheckRow("Dificultar a desinstalação",
-             "Com isto ativo, o Android não deixa desinstalar o Magen direto: primeiro é preciso desligar aqui, com uma frase.",
-             a.adminActive(), a::setAdmin)
     Spacer(Modifier.height(20.dp))
 
     a.privateDnsHost()?.let { host ->
@@ -358,6 +358,7 @@ private fun PageProtection(a: MainActivity) {
                 "Abrir as configurações", a::openPrivateDnsSettings, translateTitle = false)
     }
 
+    Column(Modifier.spot(a.spots, "sempre")) {
     Section("VPN sempre ativa")
     val always = MagenVpnService.alwaysOn()
     val status = when (always) {
@@ -371,6 +372,7 @@ private fun PageProtection(a: MainActivity) {
           13f, color = T.DARK)
     Spacer(Modifier.height(10.dp))
     BoxButton("Abrir as configurações de VPN", a::openVpnSettings, Modifier.fillMaxWidth(), height = 48.dp, size = 12f)
+    }
     Spacer(Modifier.height(24.dp))
 
     Section("Como funciona")
@@ -399,6 +401,7 @@ private fun PageAbout(a: MainActivity) {
         "Versículos: Bíblia Livre (BLIVRE), CC BY 4.0 Brasil, e World English Bible (domínio público). Fonte: Archivo, SIL Open Font License. Código: licença MIT."
     Label(about, 13f, color = T.DARK, translate = false)
     Spacer(Modifier.height(16.dp))
+    Column(Modifier.spot(a.spots, "sobre")) {
     BoxButton(if (I18n.isEn()) "Support Magen" else "Apoie o Magen (Pix)", { a.popup = Popup.Donation }, Modifier.fillMaxWidth(),
               height = 54.dp, accent = true, icon = Icons.Filled.Favorite, translate = false)
     Spacer(Modifier.height(10.dp))
@@ -415,6 +418,7 @@ private fun PageAbout(a: MainActivity) {
             BoxButton(name, { a.changeLanguage(code) }, Modifier.weight(1f), height = 42.dp, size = 11f,
                       selected = (code == "en") == I18n.isEn(), translate = false)
         }
-        BoxButton("Ver o tour", a::startTour, Modifier.weight(1f), height = 42.dp, size = 11f)
+        BoxButton("Ver o guia", a::startTour, Modifier.weight(1f), height = 42.dp, size = 11f)
+    }
     }
 }

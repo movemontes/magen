@@ -74,13 +74,23 @@ _(vazio por enquanto: o chat do Mac escreve aqui)_
 
 O Android pôs `android.com` e `googlezip.net` em `NEVER_LIST_ENTRIES` (são endereços que o Android usa para saber se há internet e para economizar dados). Não fazem mal no Mac nem no Windows. Vale acrescentar para as três listas ficarem iguais: no Mac em `Sources/MagenCore`, no Windows em `windows/magen_win/core.py`.
 
+### 2. Guia da primeira vez que não se pula (pedido do dono, 3 dez. 2026)
+
+O dono sentiu que a pessoa fica perdida ao abrir o app pela primeira vez e pediu um guia "breve e direto, que mostre tudo e que não dê para pular". No Android ficou assim (`android/.../ui/Tour.kt`):
+- **Sem "Pular o tour"**. O Esc (no Android, o "voltar") e o clique fora do balão não fazem nada. Só sai pelo botão do último passo ("Entendi").
+- **11 passos curtos:** boas-vindas; está protegendo?; os números; os botões de baixo ("Ligar a proteção" e "Atualizar listas"); as seções; Sites; Versículos; as duas opções da Proteção; "VPN sempre ativa" (no Mac e no Windows seria o passo equivalente da Proteção); Sobre; "Agora é com você" (manda ligar a proteção, ou diz que já está ligada).
+- **Doação depois do guia**, não antes.
+- `TOUR_VERSION = 2`, para quem já viu o guia antigo ver o novo uma vez.
+
+No Windows (`windows/magen_win/ui/tour.py`) e no Mac (item 1 acima), vale fazer igual.
+
 ### Só para saber (não precisa fazer no Mac nem no Windows)
 
 - **O porteiro é uma VPN local** (`android/.../vpn/MagenVpnService.kt`). Um app de Android não pode abrir a porta 53 nem trocar o DNS do sistema. A VPN só recebe o DNS falso `10.111.222.2`; o resto da internet passa direto.
 - **Contra burla por endereço:** além dos domínios de `ANTI_BYPASS_DOMAINS`, o Android leva para dentro da VPN os **endereços** dos servidores de DNS seguro (8.8.8.8, 1.1.1.1, 9.9.9.9…) e recusa a 443 e a 853 deles. No Mac e no Windows isso não é preciso do mesmo jeito.
 - **Sem senha:** o Android não tem senha de administrador para um app pedir. Liberar continua pedindo a frase e a espera de 1 hora. Desligar a opção contra burla pede só uma confirmação. Desligar "Dificultar a desinstalação" e remover pedem a frase "quero remover a proteção".
 - **Extras só do Android:** aviso de "DNS privado" fixo, "VPN sempre ativa", "Dificultar a desinstalação" (app de administrador do dispositivo) e a permissão "Aparecer sobre outros apps" para o versículo (sem ela, o versículo vem como notificação).
-- **Tour:** já existe no Android (o item 1 de "Windows → Mac" continua valendo só para o Mac). Os mesmos 8 passos, com "celular" no lugar de "computador". As seções ficam numa barra preta **embaixo** (passo 4: "ficam aqui embaixo"). No último passo: "o Magen fica na chave da VPN, lá em cima".
+- **Tour:** no Android, ele virou o guia sem pular do item 2 acima. As seções ficam numa barra preta **embaixo**.
 - **Textos em inglês:** `android/app/src/main/assets/en.json` = o `en.json` do Windows + as frases novas do Android. Os versículos vêm de `windows/magen_win/data/versiculos.json` na hora de montar (uma lista só para os dois).
 - **Atualização:** procura `-android.apk` na mesma release do GitHub (`Magen-<versão>-android.apk`).
 - **Religar depois de reiniciar:** no Android, quem religa é um `BootReceiver` (ou a "VPN sempre ativa" do sistema). Ele precisa usar `startForegroundService`, porque o Android 8 a 11 recusa um `startService` vindo de segundo plano. O Mac (launchd) e o Windows (serviço) não têm esse problema.
